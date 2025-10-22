@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixiJS 网格画布</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+        }
+        
+        #app {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        canvas {
+            cursor: grab;
+        }
+        
+        canvas:active {
+            cursor: grabbing;
+        }
+        
+        #controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            z-index: 1000;
+        }
+        
+        #controls h3 {
+            margin-bottom: 10px;
+            color: #4CAF50;
+        }
+        
+        #controls p {
+            margin: 5px 0;
+            line-height: 1.5;
+        }
+        
+        #info {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div id="controls">
+        <h3>📋 操作说明</h3>
+        <p>🖱️ 滚轮：缩放画布</p>
+        <p>🖱️ 左键拖拽：移动画布</p>
+        <p>🖱️ 左键点击网格：高亮/取消高亮</p>
+        <p>📁 拖拽 JSON 文件到画布加载高亮</p>
+        <hr style="margin: 10px 0; border: none; border-top: 1px solid #444;">
+        <button id="load-json-btn" style="width: 100%; padding: 8px; background: #4CAF50; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 14px;">加载 JSON 文件</button>
+        <button id="clear-highlights-btn" style="width: 100%; padding: 8px; background: #f44336; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 14px; margin-top: 5px;">清除所有高亮</button>
+        <input type="file" id="file-input" accept=".json" style="display: none;">
+    </div>
+    
+    <div id="info">
+        <span id="zoom-info">缩放: 100%</span> | 
+        <span id="pos-info">位置: (0, 0)</span>
+    </div>
+    
+    <div id="cell-info" style="position: absolute; background: rgba(0, 0, 0, 0.9); padding: 8px 12px; border-radius: 6px; color: white; font-size: 14px; display: none; pointer-events: none; z-index: 1001; border: 2px solid #4CAF50; white-space: nowrap;">
+        <div id="cell-coords" style="font-weight: bold;"></div>
+    </div>
+    
+    <div id="app"></div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.3.2/dist/pixi.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
